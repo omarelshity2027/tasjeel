@@ -16,7 +16,7 @@ a{color:var(--ol);text-decoration:none}input[hidden]{display:none}
 .wrap{max-width:760px;margin:auto;padding:0 18px}.wide{max-width:1000px}
 h1,h2,h3{margin:0;line-height:1.5;font-weight:800;color:var(--ol)}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 18px;background:#f4eeddd9;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top img{width:34px}.top b{font-weight:800;color:var(--ol)}.top a{margin-inline-start:auto;font-size:14px;font-weight:600}
+.top img{width:34px}.top b{font-weight:800;color:var(--ol)}.top>a:not(.brand){margin-inline-start:auto;font-size:14px;font-weight:600}.brand{display:flex;align-items:center;gap:10px;color:inherit}.note{background:#f3ead0;border:1px solid #d9c38a;border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0;color:#5b4710;font-weight:600}
 .hero{text-align:center;padding:34px 0 10px}
 .dome{position:relative;width:min(290px,74vw);aspect-ratio:300/380;margin:0 auto 20px}
 .dome svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -50,7 +50,7 @@ h1,h2,h3{margin:0;line-height:1.5;font-weight:800;color:var(--ol)}
 .cta{text-align:center;margin:28px 0}
 .contact{text-align:center;margin:40px 0 0;padding:26px 18px;border:1px solid var(--line);border-radius:18px;background:var(--sf)}
 .contact p{margin:4px 0 16px;color:var(--mute)}.contact .btn{margin:4px}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 34px}footer b{color:var(--ol)}
+footer{text-align:center;color:var(--mute);font-weight:700;font-size:14px;padding:28px 18px 34px}footer b{color:var(--ol)}
 label{display:block;margin:14px 0 4px;font-weight:600}
 input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit}
 input:focus,select:focus,summary:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--ol2);outline-offset:2px}
@@ -101,10 +101,12 @@ let COMPS = [
  {id:'ihsan',name:'مسابقة الإحسان',spon:'على روح الحاج سليمان حسن والدكتور حسن سليمان – تقبّل الله منا ومنكم صالح الأعمال',
   rules:['المسابقة مفتوحة لكل الطلاب من قرية الخور.','اختيار اسم المحفّظ شرط أساسي، ويمكن اختيار أكثر من محفّظ.','الالتزام بمواعيد الاختبارات المقررة من إدارة المسابقة.','إحضار صورة شهادة الميلاد أو صورة البطاقة الشخصية.'],
   pledge:'ألتزم بمواعيد الاختبارات وبإحضار صورة شهادة الميلاد أو البطاقة الشخصية.',
+  notice:'خيركم من تعلّم القرآن وعلّمه. سجّل الآن واجعل لك نصيبًا من هذا الخير.',prizes:[],thxT:'تم استلام تسجيلك',thx:'بارك الله فيك يا {الاسم}، تم تسجيلك في {المسابقة}.\nاحتفظ برقمك القومي لمتابعة حالتك، وللاستفسار تواصل مع إدارة المسابقة.',
   levels:[{id:'i1',name:'القرآن الكريم كاملاً'},{id:'i2',name:'ثلاثة أرباع القرآن'},{id:'i3',name:'نصف القرآن'},{id:'i4',name:'ربع القرآن'},{id:'i5',name:'خمسة أجزاء'}]},
  {id:'rawda',name:'مسابقة الروضة',spon:'تحت رعاية فاعل خير على روح والديه – جزاه الله عنا خير الجزاء',
   rules:['حفظ القرآن الكريم كاملاً.','الالتزام بشروط كل مستوى من مستويات المسابقة.','اختيار الشيخ (المحفّظ) شرط أساسي.'],
   pledge:'ألتزم بشروط المستوى الذي اخترته، وأعلم أن استحقاقي له يُراجَع قبل القبول.',
+  notice:'خيركم من تعلّم القرآن وعلّمه. سجّل الآن واجعل لك نصيبًا من هذا الخير.',prizes:['يحصل الأول في كل مستوى على رحلة عمرة.','يُكرَّم الحاصلون على 90% فأكثر.','توزيع الجوائز في الجمعة الأخيرة من رمضان المبارك.'],thxT:'تم استلام تسجيلك',thx:'بارك الله فيك يا {الاسم}، تم تسجيلك في {المسابقة} – {المستوى}.\nسيُراجَع استحقاقك للمستوى، وللاستفسار تواصل مع إدارة المسابقة.',
   levels:[
   {id:'r1',name:'المستوى الأول',req:['حفظ القرآن الكريم كاملاً.','عدم الفوز بالمراكز الأولى في الأعوام الماضية.','التسميع بالتشكيل الصحيح.','الحصول على 90% فأكثر.'],
    info:['تُجرى الاختبارات في النصف الثاني من شعبان 1448هـ بمسجد السلام.','يُكرَّم الأوائل الحاصلون على 90% فأكثر، وتُعلن النتيجة خلال 48 ساعة.','يحصل الأول على رحلة عمرة.','يحق للفائزين والحاصلين على 90% فأكثر المشاركة في المستوى الثاني، واختباراته في النصف الأول من رمضان 1448هـ بشروطها.','توزيع الجوائز في الجمعة الأخيرة من رمضان المبارك.']},
@@ -115,8 +117,8 @@ let COMPS = [
 ];
 const STATES={pending:'قيد المراجعة',accepted:'مقبول',rejected:'غير مقبول'};
 let SITE={name:'مسابقات مسجد السلام',tag:'اختر المسابقة، تعرّف على مستوياتها وشروطها، ثم سجّل.',foot:'تحت إشراف وإدارة مسجد السلام'};
-const DEFAULTS_J=JSON.stringify({site:SITE,sheikhs:SHEIKHS,comps:COMPS,fb:FB_PAGE,wa:WA});
-function applyCfg(o){if(!o)return;SITE=o.site||SITE;SHEIKHS=o.sheikhs||SHEIKHS;COMPS=o.comps||COMPS;FB_PAGE=o.fb||FB_PAGE;WA=o.wa||WA;WA_SHOW='0'+WA.slice(2);document.title=SITE.name+' – التقديم'}
+const DEFAULTS_J=JSON.stringify({site:SITE,sheikhs:SHEIKHS,comps:COMPS,fb:FB_PAGE,wa:WA}),DEF=JSON.parse(DEFAULTS_J);
+function applyCfg(o){if(!o)return;SITE=o.site||SITE;SHEIKHS=o.sheikhs||SHEIKHS;COMPS=o.comps?o.comps.map(c=>({...(DEF.comps.find(d=>d.id==c.id)||{}),...c})):COMPS;FB_PAGE=o.fb||FB_PAGE;WA=o.wa||WA;WA_SHOW='0'+WA.slice(2);document.title=SITE.name+' – التقديم'}
 /* ============ مساعدات ============ */
 const $=s=>document.querySelector(s),app=$('#app');$('#fav').href=LOGO;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -131,7 +133,7 @@ const API={
  async settings(){if(FB)return(await db.ref('settings').get()).val()||{};return LS.get('ms_set',{ihsan:{open:true},rawda:{open:true}})},
  async setOpen(c,v){if(FB)return db.ref(`settings/${c}/open`).set(v);const s=await this.settings();s[c]={open:v};LS.set('ms_set',s)},
  async register(c,r){const k=r.nationalId;
-  if(FB){try{await db.ref().update({[`status/${c}/${k}`]:{name:r.name,level:r.levelName,status:'pending',note:''},[`registrations/${c}/${k}`]:r})}catch(e){throw new Error(e.code=='PERMISSION_DENIED'?'dup':'net')}}
+  if(FB){if((await db.ref(`status/${c}/${k}`).get()).exists())throw new Error('dup');try{await db.ref().update({[`status/${c}/${k}`]:{name:r.name,level:r.levelName,status:r.status,note:''},[`registrations/${c}/${k}`]:r})}catch(e){throw new Error(e.code=='PERMISSION_DENIED'?'closed':'net')}}
   else{const a=LS.get('ms_reg',{});if(a[c+'|'+k])throw new Error('dup');a[c+'|'+k]=r;LS.set('ms_reg',a)}},
  async status(c,k){if(FB)return(await db.ref(`status/${c}/${k}`).get()).val();const r=LS.get('ms_reg',{})[c+'|'+k];return r&&{name:r.name,level:r.levelName,status:r.status,note:r.note}},
  async list(c){if(FB)return Object.values((await db.ref(`registrations/${c}`).get()).val()||{});return Object.entries(LS.get('ms_reg',{})).filter(([k])=>k.startsWith(c+'|')).map(e=>e[1])},
@@ -150,11 +152,12 @@ let io;function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.
 function prog(){document.querySelectorAll('.tl').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)))})}
 addEventListener('scroll',prog,{passive:true});
 /* ============ الصفحات العامة ============ */
-const shell=(b,adm)=>`<div class="top"><img src="${LOGO}" alt=""><b>${esc(SITE.name)}</b>${adm?'':'<a href="#/status">تابع حالة تسجيلك</a>'}</div>${FB?'':'<div class="demo">وضع تجريبي: البيانات محفوظة في متصفحك فقط حتى تضيف إعدادات Firebase</div>'}<main class="wrap ${adm?'wide':''}">${b}${adm?'':`<section class="contact rv"><h3>للمتابعة والاستفسار</h3><p>تابع صفحتنا على فيسبوك، أو تواصل معنا مباشرة على واتساب.</p><a class="btn g" href="${FB_PAGE}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a><a class="btn wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">واتساب ${WA_SHOW}</a></section>`}</main><footer>${esc(SITE.foot)}</footer>`;
+const shell=(b,adm)=>`<div class="top"><a class="brand" href="#/" onclick="scrollTo(0,0)"><img src="${LOGO}" alt="الرئيسية"><b>${esc(SITE.name)}</b></a>${adm?'':'<a href="#/status">تابع حالة تسجيلك</a>'}</div>${FB?'':'<div class="demo">وضع تجريبي: البيانات محفوظة في متصفحك فقط حتى تضيف إعدادات Firebase</div>'}<main class="wrap ${adm?'wide':''}">${b}${adm?'':`<section class="contact rv"><h3>للمتابعة والاستفسار</h3><p>تابع صفحتنا على فيسبوك، أو تواصل معنا مباشرة على واتساب.</p><a class="btn g" href="${FB_PAGE}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a><a class="btn wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">واتساب ${WA_SHOW}</a></section>`}</main><footer>${esc(SITE.foot)}</footer>`;
 function panel(c,s){const o=s[c.id]?.open===true,btn=o?`<a class="btn" href="#/c/${c.id}">سجّل في ${c.name}</a>`:'';
- return`<div class="rv"><div class="ph"><h2>${c.name}</h2><span class="pill ${o?'o':'c'}">${o?'التسجيل مفتوح':'التسجيل مغلق'}</span></div><p class="spon">${c.spon}<br><small style="color:var(--mute)">وتحت إشراف إدارة مسجد السلام</small></p>${btn}</div>
+ return`<div class="rv"><div class="ph"><h2>${c.name}</h2><span class="pill ${o?'o':'c'}">${o?'التسجيل مفتوح':'التسجيل مغلق'}</span></div><p class="spon">${c.spon}<br><small style="color:var(--mute)">وتحت إشراف إدارة مسجد السلام</small></p></div>
  <div class="card rv"><h3>الشروط والتنبيهات</h3><ul class="ck">${li(c.rules)}</ul></div>
  <h3 class="sec rv">مستويات المسابقة</h3><div class="tl">${c.levels.map((l,i)=>`<div class="lvl rv"><div class="nd">${i+1}</div><div class="card" style="margin:0"><h3>${l.name}</h3>${l.req?.length||l.info?.length?`<h4>الشروط والمتطلبات</h4><ul class="ck">${li(l.req)}</ul><h4>مواعيد وتفاصيل الاختبارات والتكريم</h4><ul class="ck">${li(l.info)}</ul>`:''}</div></div>`).join('')}</div>
+ ${c.notice||c.prizes?.length?`<div class="card rv"><h3>الجوائز والتكريم</h3>${c.notice?`<div class="note">${esc(c.notice)}</div>`:''}${c.prizes?.length?`<ul class="ck">${li(c.prizes)}</ul>`:''}</div>`:''}
  <div class="cta rv">${btn||`<span class="pill c">التسجيل مغلق حاليًا</span>`}</div>`}
 async function home(tab){const s=await API.settings();
  app.innerHTML=shell(`<section class="hero"><div class="dome"><svg viewBox="0 0 300 380"><path class="d1" pathLength="1" d="M150 6C158 70 210 110 250 160C285 205 290 250 280 290C268 340 215 372 150 374C85 372 32 340 20 290C10 250 15 205 50 160C90 110 142 70 150 6Z"/><path class="d2" pathLength="1" transform="translate(150 190) scale(.92) translate(-150 -190)" d="M150 6C158 70 210 110 250 160C285 205 290 250 280 290C268 340 215 372 150 374C85 372 32 340 20 290C10 250 15 205 50 160C90 110 142 70 150 6Z"/></svg><img src="${LOGO}" alt="مسجد السلام"></div><h1>${esc(SITE.name)}</h1><p>${esc(SITE.tag)}</p></section>
@@ -169,21 +172,24 @@ async function form(id){const c=comp(id),s=await API.settings();if(!c)return loc
  <label>الرقم القومي (14 رقمًا)</label><input name="nid" inputmode="numeric" maxlength="14"><p class="hint" id="nh">يظهر هنا السن والنوع تلقائيًا من الرقم القومي.</p>
  <div class="g2"><div><label>رقم الهاتف</label><input name="phone" inputmode="tel" maxlength="11"></div><div><label>رقم واتساب</label><input name="wa" inputmode="tel" maxlength="11"></div></div>
  <label>محل الإقامة (القرية / المدينة)</label><input name="addr">
- <label>المحفّظ (يمكن اختيار أكثر من محفّظ)</label><details class="dd"><summary id="ss">اختر المحفّظ</summary><div>${SHEIKHS.map(x=>`<label class="ck2"><input type="checkbox" name="sh" value="${x}">${x}</label>`).join('')}<label class="ck2"><input type="checkbox" id="so">محفّظ آخر</label></div></details>
- <input id="sother" placeholder="اكتب اسم المحفّظ (وإن تعددوا فافصل بفاصلة)" hidden style="margin-top:8px">
+ <div id="shs"></div><button type="button" class="btn g" id="ash" style="margin-top:8px">+ إضافة محفّظ آخر</button>
  <label>المستوى</label>${c.levels.map(l=>`<label class="lv"><input type="radio" name="lv" value="${l.id}">${l.name}</label>`).join('')}
  <label class="ck2" style="margin-top:16px;align-items:flex-start"><input type="checkbox" name="ok" style="margin-top:9px">أقرّ بصحة بياناتي. ${c.pledge}</label>
  <div class="err" id="er"></div><button class="btn" style="width:100%;margin-top:6px">إرسال التسجيل</button></form><p><a href="#/${id}">رجوع</a></p>`);
- const f=$('#f'),names=()=>[...f.querySelectorAll('[name=sh]:checked')].map(x=>x.value).concat($('#so').checked?nd($('#sother').value).split(/[,،]/).map(x=>x.trim()).filter(Boolean):[]);
- const sum=()=>{$('#sother').hidden=!$('#so').checked;$('#ss').textContent=names().join('، ')||'اختر المحفّظ'};f.querySelectorAll('.dd input,#sother').forEach(i=>i.oninput=sum);
+ const f=$('#f'),OR=['الأول','الثاني','الثالث','الرابع','الخامس'];
+ const addSh=()=>{const n=$('#shs').children.length;if(n>=5)return;const d=document.createElement('div');d.className='shr';d.innerHTML=`<label>المحفّظ ${OR[n]}</label><div style="display:flex;gap:8px"><select><option value="">اختر المحفّظ</option>${SHEIKHS.map(x=>`<option>${esc(x)}</option>`).join('')}<option value="__o">محفّظ آخر (اكتب اسمه)</option></select>${n?'<button type="button" class="btn d" style="padding:6px 14px">حذف</button>':''}</div><input placeholder="اكتب اسم المحفّظ" hidden style="margin-top:8px">`;
+  const s=d.querySelector('select'),i=d.querySelector('input');s.onchange=()=>{i.hidden=s.value!='__o'};d.querySelector('button')?.addEventListener('click',()=>{d.remove();[...$('#shs').children].forEach((x,k)=>x.querySelector('label').textContent='المحفّظ '+OR[k]);$('#ash').hidden=false});$('#shs').append(d);$('#ash').hidden=$('#shs').children.length>=5};
+ addSh();$('#ash').onclick=addSh;
+ const names=()=>[...f.querySelectorAll('.shr')].map(d=>{const s=d.querySelector('select').value;return s=='__o'?nd(d.querySelector('input').value):s});
  f.nid.oninput=()=>{const n=nd(f.nid.value),i=parseNid(n);$('#nh').innerHTML=i?`<span class="ok">${i.male?'ذكر':'أنثى'} – السن ${i.age} سنة</span>`:(n.length==14?'<span style="color:var(--bad)">الرقم القومي غير صحيح</span>':'يظهر هنا السن والنوع تلقائيًا من الرقم القومي.')};
  f.onsubmit=async e=>{e.preventDefault();const er=$('#er'),n=nd(f.nid.value),info=parseNid(n),lv=c.levels.find(l=>l.id==f.lv.value),sh=names(),ph=v=>/^01[0125]\d{8}$/.test(nd(v));
-  const bad=!f.name.value.trim()||f.name.value.trim().split(/\s+/).length<3?'اكتب الاسم ثلاثيًا على الأقل.':!info?'الرقم القومي غير صحيح.':!ph(f.phone.value)?'رقم الهاتف غير صحيح (11 رقمًا).':f.wa.value&&!ph(f.wa.value)?'رقم الواتساب غير صحيح.':!f.addr.value.trim()?'اكتب محل الإقامة.':!sh.length?'اختر المحفّظ (شرط أساسي).':!lv?'اختر المستوى.':!f.ok.checked?'يجب الإقرار والموافقة على الشروط.':'';
+  const bad=!f.name.value.trim()||f.name.value.trim().split(/\s+/).length<3?'اكتب الاسم ثلاثيًا على الأقل.':!info?'الرقم القومي غير صحيح.':!ph(f.phone.value)?'رقم الهاتف غير صحيح (11 رقمًا).':f.wa.value&&!ph(f.wa.value)?'رقم الواتساب غير صحيح.':!f.addr.value.trim()?'اكتب محل الإقامة.':!sh.length||sh.some(x=>!x)?'اختر المحفّظ (شرط أساسي)، وإن اخترت "محفّظ آخر" فاكتب اسمه.':!lv?'اختر المستوى.':!f.ok.checked?'يجب الإقرار والموافقة على الشروط.':'';
   if(bad)return er.textContent=bad;er.textContent='';
-  const r={comp:id,compName:c.name,name:f.name.value.trim(),nationalId:n,birthDate:info.birth,age:info.age,gender:info.male?'ذكر':'أنثى',phone:nd(f.phone.value),whatsapp:nd(f.wa.value),address:f.addr.value.trim(),sheikh:sh.join('، '),level:lv.id,levelName:lv.name,status:'pending',note:'',createdAt:new Date().toISOString()};
+  const r={comp:id,compName:c.name,name:f.name.value.trim(),nationalId:n,birthDate:info.birth,age:info.age,gender:info.male?'ذكر':'أنثى',phone:nd(f.phone.value),whatsapp:nd(f.wa.value),address:f.addr.value.trim(),sheikh:[...new Set(sh)].join('، '),level:lv.id,levelName:lv.name,status:'accepted',note:'',createdAt:new Date().toISOString()};
   const b=f.querySelector('.btn');b.disabled=true;
-  try{await API.register(id,r);app.innerHTML=shell(`<div class="done"><h2>تم استلام تسجيلك</h2><p>${esc(r.name)}<br>${c.name} – ${esc(r.levelName)}</p><p class="hint">تابع حالة طلبك بالرقم القومي من صفحة الاستعلام.</p><a class="btn" href="#/status">تابع حالة تسجيلك</a></div>`);scrollTo(0,0);reveal()}
-  catch(x){b.disabled=false;er.textContent=x.message=='dup'?'هذا الرقم القومي مسجّل بالفعل في هذه المسابقة، أو أن التسجيل أُغلق.':'تعذر الإرسال، تحقق من الاتصال وأعد المحاولة.'}}}
+  try{await API.register(id,r);const fill=s=>esc(s||'').replace(/\{الاسم\}/g,esc(r.name)).replace(/\{المسابقة\}/g,esc(c.name)).replace(/\{المستوى\}/g,esc(r.levelName)).replace(/\n/g,'<br>');
+  app.innerHTML=shell(`<div class="done"><h2>${fill(c.thxT||'تم استلام تسجيلك')}</h2><p><b>${esc(r.name)}</b><br>${esc(c.name)} – ${esc(r.levelName)}</p><div class="note" style="text-align:start">${fill(c.thx)}</div><a class="btn" href="#/status">تابع حالة تسجيلك</a><p><a href="#/">الصفحة الرئيسية</a></p></div>`);scrollTo(0,0);reveal()}
+  catch(x){b.disabled=false;er.textContent=x.message=='dup'?'هذا الرقم القومي مسجّل بالفعل قبل ذلك، ولا يمكن التعديل. برجاء التواصل مع إدارة المسابقة.':x.message=='closed'?'تعذر التسجيل، قد يكون التسجيل أُغلق. برجاء التواصل مع إدارة المسابقة.':'تعذر الإرسال، تحقق من الاتصال وأعد المحاولة.'}}}
 function status(){app.innerHTML=shell(`<h2 style="margin:28px 0 4px;font-size:32px">متابعة حالة التسجيل</h2><form id="s" class="card"><label>المسابقة</label><select name="c">${COMPS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><label>الرقم القومي</label><input name="n" inputmode="numeric" maxlength="14"><button class="btn" style="width:100%;margin-top:16px">استعلام</button><div id="sr"></div></form><a href="#/">رجوع</a>`);
  $('#s').onsubmit=async e=>{e.preventDefault();const f=e.target,n=nd(f.n.value),box=$('#sr');if(!/^\d{14}$/.test(n))return box.innerHTML='<p class="err">اكتب الرقم القومي كاملًا.</p>';
   let r;try{r=await API.status(f.c.value,n)}catch{return box.innerHTML='<p class="err">تعذر الاستعلام.</p>'}
@@ -216,15 +222,15 @@ function detail(r){const d=$('#dlg'),c=comp(A.c),F=[['الرقم القومي',r
  $('#sv').onclick=async()=>{const o={};d.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value.trim());if(!o.name)return alert('الاسم مطلوب.');const l=c.levels.find(x=>x.id==$('#dl').value);if(l&&l.id!=r.level){o.level=l.id;o.levelName=l.name}o.status=$('#ds').value;o.note=$('#dn').value.trim();await API.updateReg(A.c,r.nationalId,o);await API.setStatus(A.c,r.nationalId,o.status,o.note);d.close();admin()};
  $('#rm').onclick=async()=>{if(confirm('حذف هذا التسجيل نهائيًا؟')){await API.remove(A.c,r.nationalId);d.close();admin()}}}
 function cfgView(){D=D||JSON.parse(JSON.stringify({site:SITE,sheikhs:SHEIKHS,comps:COMPS,fb:FB_PAGE,wa:WA}));
- const ta=(v,a)=>`<textarea rows="${Math.max(2,(v||[]).length+1)}" ${a}>${esc((v||[]).join('\n'))}</textarea>`;
+ const tx=(v,a)=>`<textarea rows="3" ${a}>${esc(v||'')}</textarea>`,ta=(v,a)=>`<textarea rows="${Math.max(2,(v||[]).length+1)}" ${a}>${esc((v||[]).join('\n'))}</textarea>`;
  app.innerHTML=shell(`${tabsH()}<div class="card"><h3>بيانات الموقع</h3><label>اسم الموقع</label><input id="sn" value="${esc(D.site.name)}"><label>الجملة تحت العنوان</label><input id="st2" value="${esc(D.site.tag)}"><label>النص أسفل الصفحة</label><input id="sf" value="${esc(D.site.foot)}"><div class="g2"><div><label>رابط صفحة فيسبوك</label><input id="sfb" value="${esc(D.fb)}"></div><div><label>رقم واتساب (مثل 01006689512)</label><input id="swa" value="${esc('0'+D.wa.slice(2))}"></div></div></div>
  <div class="card"><h3>المحفّظون</h3><p class="hint">اكتب كل اسم في سطر. تظهر في القائمة المنسدلة في الاستمارة.</p>${ta(D.sheikhs,'id="ssh"')}</div>
- ${D.comps.map((c,i)=>`<div class="card" data-i="${i}"><h3>${esc(c.name)}</h3><label>اسم المسابقة</label><input data-k="name" value="${esc(c.name)}"><label>الرعاة (يظهر تحت الاسم)</label><input data-k="spon" value="${esc(c.spon)}"><label>الشروط والتنبيهات (سطر لكل شرط)</label>${ta(c.rules,'data-k="rules"')}<label>نص الإقرار في الاستمارة</label><input data-k="pledge" value="${esc(c.pledge)}"><h3 style="margin-top:20px;font-size:19px">المستويات</h3>${c.levels.map((l,j)=>`<div class="card" style="background:#fff" data-j="${j}"><label>اسم المستوى</label><input data-l="name" value="${esc(l.name)}"><label>الشروط والمتطلبات (سطر لكل شرط، أو اتركها فارغة)</label>${ta(l.req,'data-l="req"')}<label>المواعيد والتكريم (سطر لكل بند)</label>${ta(l.info,'data-l="info"')}<div class="bar"><button class="btn g" data-up="${i},${j}">↑ للأعلى</button><button class="btn d" data-del="${i},${j}">حذف المستوى</button></div></div>`).join('')}<button class="btn g" data-add="${i}">+ إضافة مستوى</button></div>`).join('')}
+ ${D.comps.map((c,i)=>`<div class="card" data-i="${i}"><h3>${esc(c.name)}</h3><label>اسم المسابقة</label><input data-k="name" value="${esc(c.name)}"><label>الرعاة (يظهر تحت الاسم)</label><input data-k="spon" value="${esc(c.spon)}"><label>الشروط والتنبيهات (سطر لكل شرط)</label>${ta(c.rules,'data-k="rules"')}<label>نص الإقرار في الاستمارة</label><input data-k="pledge" value="${esc(c.pledge)}"><label>رسالة تحفيزية / تنبيه (تظهر في قسم الجوائز)</label>${tx(c.notice,'data-k="notice"')}<label>الجوائز (سطر لكل جائزة)</label>${ta(c.prizes,'data-k="prizes"')}<label>عنوان رسالة ما بعد التسجيل</label><input data-k="thxT" value="${esc(c.thxT)}"><label>نص رسالة ما بعد التسجيل (يمكنك استخدام {الاسم} و{المسابقة} و{المستوى})</label>${tx(c.thx,'data-k="thx"')}<h3 style="margin-top:20px;font-size:19px">المستويات</h3>${c.levels.map((l,j)=>`<div class="card" style="background:#fff" data-j="${j}"><label>اسم المستوى</label><input data-l="name" value="${esc(l.name)}"><label>الشروط والمتطلبات (سطر لكل شرط، أو اتركها فارغة)</label>${ta(l.req,'data-l="req"')}<label>المواعيد والتكريم (سطر لكل بند)</label>${ta(l.info,'data-l="info"')}<div class="bar"><button class="btn g" data-up="${i},${j}">↑ للأعلى</button><button class="btn d" data-del="${i},${j}">حذف المستوى</button></div></div>`).join('')}<button class="btn g" data-add="${i}">+ إضافة مستوى</button></div>`).join('')}
  <div class="bar"><button class="btn" id="cs2">حفظ الإعدادات</button><button class="btn d" id="cr">استرجاع الافتراضي</button></div><div id="cm" class="hint"></div>`,1);
  bindTabs();
  const lines=e=>e.value.split('\n').map(x=>x.trim()).filter(Boolean);
  const collect=()=>{D.site={name:$('#sn').value.trim()||SITE.name,tag:$('#st2').value.trim(),foot:$('#sf').value.trim()};D.fb=$('#sfb').value.trim();const w=nd($('#swa').value).replace(/\D/g,'');D.wa=w.startsWith('0')?'20'+w.slice(1):w;D.sheikhs=lines($('#ssh'));
-  app.querySelectorAll('[data-i]').forEach(card=>{const c=D.comps[card.dataset.i];card.querySelectorAll('[data-k]').forEach(e=>{c[e.dataset.k]=e.dataset.k=='rules'?lines(e):e.value.trim()});card.querySelectorAll('[data-j]').forEach(lc=>{const l=c.levels[lc.dataset.j];lc.querySelectorAll('[data-l]').forEach(e=>{l[e.dataset.l]=e.dataset.l=='name'?e.value.trim():lines(e)})})})};
+  app.querySelectorAll('[data-i]').forEach(card=>{const c=D.comps[card.dataset.i];card.querySelectorAll('[data-k]').forEach(e=>{c[e.dataset.k]=['rules','prizes'].includes(e.dataset.k)?lines(e):e.value.trim()});card.querySelectorAll('[data-j]').forEach(lc=>{const l=c.levels[lc.dataset.j];lc.querySelectorAll('[data-l]').forEach(e=>{l[e.dataset.l]=e.dataset.l=='name'?e.value.trim():lines(e)})})})};
  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{collect();D.comps[b.dataset.add].levels.push({id:'n'+Date.now(),name:'مستوى جديد',req:[],info:[]});cfgView()});
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('حذف هذا المستوى؟ التسجيلات القديمة تحتفظ باسمه.'))return;const[i,j]=b.dataset.del.split(',');collect();D.comps[i].levels.splice(j,1);cfgView()});
  document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.up.split(',').map(Number);if(!j)return;collect();const L=D.comps[i].levels;[L[j-1],L[j]]=[L[j],L[j-1]];cfgView()});
