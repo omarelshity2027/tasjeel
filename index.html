@@ -11,7 +11,7 @@
 :root{--bg:#f4eedd;--sf:#fbf8ee;--ol:#4b5630;--ol2:#6c7a45;--ol3:#e5e8d3;--gold:#9c7b34;--ink:#2a2f1b;--mute:#6b6f58;--line:#dcd3b6;--ok:#3f7d4e;--bad:#b4493c;--warn:#a8741a;
 --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%234b5630' stroke-opacity='.09' stroke-width='1'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg) var(--pat);color:var(--ink);font:400 16px/1.85 Cairo,Tajawal,Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 Cairo,Tajawal,Tahoma,sans-serif}
 a{color:var(--ol);text-decoration:none}input[hidden]{display:none}
 .wrap{max-width:760px;margin:auto;padding:0 18px}.wide{max-width:1000px}
 h1,h2,h3{margin:0;line-height:1.5;font-weight:800;color:var(--ol)}
@@ -78,13 +78,36 @@ dialog{background:var(--sf);color:var(--ink);border:1px solid var(--gold);border
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute)}dd{margin:0}
 .demo{background:#efe2b8;color:#6d5313;text-align:center;font-size:14px;padding:5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.d1,.d2{stroke-dashoffset:0}.dome img,.hero h1,.hero p{opacity:1}}
+#bgc{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap.xl{max-width:1120px}.nar{max-width:760px;margin:0 auto}
+.top{padding:10px max(18px,calc(50% - 560px));transition:.3s}.top.sc{box-shadow:0 8px 28px #4b563022;padding-top:5px;padding-bottom:5px}
+.top nav{margin-inline-start:26px;gap:4px}.top nav a{padding:6px 14px;border-radius:99px;transition:.25s}.top nav a:hover{background:var(--ol3)}
+.tcta{margin-inline-start:auto;padding:8px 24px!important;font-size:14px!important}@media(max-width:700px){.tcta{display:none}.top nav{margin-inline-start:auto}}
+.btn{border-radius:99px;position:relative;overflow:hidden}.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s}.btn:hover:after{transform:translateX(130%)}
+.btn.g{transition:.3s}.btn.g:hover{background:var(--ol);color:#fbf8ee;border-color:var(--ol)}.btn.sm{padding:5px 18px;font-size:14px}.btn.gold{background:#d4b26a;color:#2a2f1b}.btn.gold:hover{background:#e4c47c}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;text-align:start;padding:54px 0 30px}.hero .dome{justify-self:center;animation:fl 7s ease-in-out infinite}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.25}.subt{font-size:clamp(22px,3vw,30px)}
+.hb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:none;margin:24px 0 0}.hb .btn,.lockb{padding:13px 30px;border-radius:99px;font-size:16px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;padding-top:30px}.hero .dome{order:-1}.hb{justify-content:center}}
+.dome:before{content:"";position:absolute;inset:-14%;background:radial-gradient(circle,#d4b26a44,transparent 62%);filter:blur(10px);animation:hl 5s ease-in-out infinite;z-index:-1}
+@keyframes fl{50%{transform:translateY(-10px)}}@keyframes hl{50%{opacity:.5;transform:scale(1.08)}}
+.ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ol2);color:var(--ol);transition:.35s}.ic svg{width:22px;height:22px}
+.ic:hover{transform:translateY(-5px) rotate(-8deg) scale(1.1);color:#fff;border-color:transparent;box-shadow:0 12px 24px #0003}.ic.f:hover{background:#1877f2}.ic.w:hover{background:#25d366}
+.lvl .card,.lg{transition:.3s}.lvl .card:hover,.lg:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 34px #4b563022}
+.ftr{margin-top:60px;background:radial-gradient(circle at 85% 0,#d4b26a26,transparent 50%),linear-gradient(160deg,#3d4828,#2b3419);color:#f4eedd;border-radius:46px 46px 0 0;padding:56px max(22px,calc(50% - 540px)) 22px;text-align:start;font-weight:400;font-size:16px;animation:fi 1s .2s both}
+.fg{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}@media(max-width:820px){.fg{grid-template-columns:1fr}.ftr{text-align:center}.soc{justify-content:center}}
+.ftr h3{color:#f4eedd;font-size:clamp(22px,3.6vw,34px)}.ftr h4{color:#d4b26a;margin:0 0 10px;font-size:16px}.ftr .sl{color:#d4b26a;font-weight:700;margin:4px 0}
+.soc{display:flex;gap:12px;margin-top:18px}.ftr .ic{border-color:#ffffff55;color:#f4eedd}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.ftr .lg{background:#ffffff10;border-color:#ffffff24;padding:12px;color:#f4eedd;box-shadow:none}.ftr .lg b{color:#f4eedd;font-size:14px}.ftr .lg small{color:#cfc9b0;font-size:12px}.ftr a.lg:hover{background:#ffffff22;border-color:#d4b26a}
+.fbm{margin-top:34px;padding-top:16px;border-top:1px solid #ffffff22;text-align:center;color:#cfc9b0;font-size:14px}.fbm a{color:#d4b26a;font-weight:700}footer.fbm{border:0;margin:0;padding:24px;color:var(--mute)}footer.fbm a{color:var(--ol)}
 .pf{max-width:724px;margin:10px auto 30px;background:#fff;border:3px double var(--gold);border-radius:14px;padding:22px 24px;font-size:13px;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pf h1{font-size:30px;margin:0}.pf h2{font-size:24px;margin:0 0 8px}.pf h4{margin:10px 0 2px;color:var(--gold);font-size:14px}.pf ul{margin:0;padding-inline-start:20px}
 .pf .hd{display:flex;align-items:center;gap:16px;border-bottom:2px solid var(--ol);padding-bottom:12px;margin-bottom:12px}.pf .hd img{width:78px}.pf .k{color:var(--mute);font-weight:700}.pf .sp{text-align:center;color:var(--gold);font-weight:700;margin-bottom:8px}
 .pf dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:0}.pf dl div{border-bottom:1px dashed var(--line)}.pf dt{font-size:12px}.pf dd{margin:0;font-weight:700;font-size:15px;color:var(--ink)}
 .pf .ex{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:14px;background:#f3ead0;border:2px solid var(--gold);border-radius:12px;text-align:center}.pf .ex small{display:block;color:#7a5f1c;font-weight:700}.pf .ex b{font-size:21px;color:var(--ol);line-height:1.4}
 .pf .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:16px;padding-top:12px;border-top:2px solid var(--ol)}.pf .bx{width:104px;height:104px;text-align:center}.pf .stp{width:150px;height:84px;border:1.5px dashed var(--mute);border-radius:10px;display:grid;place-items:end center;color:var(--mute);font-size:12px;padding-bottom:4px}.pf svg{max-width:100%;height:auto}.pf .bx svg{width:100%;height:100%}
-@page{size:A4;margin:9mm}@media print{.top,footer,.contact,.demo,.noprint{display:none!important}body{background:#fff!important}.wrap{max-width:none;padding:0}.pf{margin:0;max-height:277mm;overflow:hidden}}
+@page{size:A4;margin:9mm}@media print{.top,footer,#bgc,.contact,.demo,.noprint{display:none!important}body{background:#fff!important}.wrap{max-width:none;padding:0}.pf{margin:0;max-height:277mm;overflow:hidden}}
 </style>
 </head>
 <body>
@@ -132,7 +155,7 @@ let COMPS = [
    info:['اختبارات المستوى في النصف الأول من رمضان 1448هـ.','يُكرَّم الحاصلون على 90% فأكثر.','يحصل الأول على رحلة عمرة.','توزيع الجوائز في الجمعة الأخيرة من رمضان المبارك.']}]}
 ];
 const STATES={pending:'قيد المراجعة',accepted:'مقبول',rejected:'غير مقبول'};
-let SITE={name:'مسابقات مسجد السلام',season:'رمضان 1448هـ – 2027م',tag:'اختر المسابقة، تعرّف على مستوياتها وشروطها، ثم سجّل.',intro:'مسابقات قرآنية تحت إشراف وإدارة مسجد السلام، لتشجيع حفظة كتاب الله وإكرامهم.',foot:'تحت إشراف وإدارة مسجد السلام',btnOpen:'التسجيل مفتوح – اختر مسابقتك',btnClosed:'التسجيل مغلق حاليًا',btnStatus:'تابع حالة تسجيلك',
+let SITE={name:'مسابقات مسجد السلام',season:'رمضان 1448هـ – 2027م',tag:'اختر المسابقة، تعرّف على مستوياتها وشروطها، ثم سجّل.',intro:'مسابقات قرآنية تحت إشراف وإدارة مسجد السلام، لتشجيع حفظة كتاب الله وإكرامهم.',foot:'تصميم وتنفيذ مُلهم - Mulhim',footLinkText:'مُلهم',footLink:'',btnGo:'سجّل الآن',slogan:'مسجد السلام ..... تأسيس عام 1985م - 1405هـ',sloganSub:'',btnOpen:'التسجيل مفتوح – اختر مسابقتك',btnClosed:'التسجيل مغلق حاليًا',btnStatus:'تابع حالة تسجيلك',
  showOrgs:true,orgsTitle:'تنظيم ورعاية',orgs:[{role:'الجهة المنظمة',name:'مسجد السلام',logo:'@'}],showSp:false,spTitle:'الرعاة',sponsors:[],showDon:false,donTitle:'المساهمة والتبرعات',donIntro:'ساهم في الخير، وكل مساهمة لها أجرها بإذن الله.',don:[{title:'تبرعات للمسابقات',desc:'',how:''},{title:'محطة المياه',desc:'',how:''},{title:'المسجد',desc:'',how:''}]};let TAB='ihsan';
 const FLD=[{k:'name',label:'الاسم الرباعي',hint:'',on:true,req:true,lock:true},{k:'nid',label:'الرقم القومي (14 رقمًا)',hint:'',on:true,req:true,lock:true},{k:'phone',label:'رقم الهاتف',hint:'',on:true,req:true},{k:'wa',label:'رقم واتساب',hint:'',on:true,req:false},{k:'addr',label:'محل الإقامة (القرية / المدينة)',hint:'',on:true,req:true},{k:'sheikh',label:'المحفّظ',hint:'',on:true,req:true},{k:'level',label:'المستوى',hint:'',on:true,req:true,lock:true}];
 COMPS.forEach(c=>Object.assign(c,{fields:JSON.parse(JSON.stringify(FLD)),formTitle:'',formIntro:'املأ البيانات بدقة، فهي التي ستُعتمد في الاختبار.',submitText:'إرسال التسجيل',examDate:'',examPlace:'',printSpon:'',sup:'وتحت إشراف إدارة مسجد السلام'}));
@@ -167,25 +190,29 @@ const API={
  admin(){return FB?new Promise(r=>auth.onAuthStateChanged(u=>r(!!u))):LS.get('ms_adm',0)}
 };
 /* ============ حركة الظهور وخط التقدم ============ */
-let io;function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv:not(.in)').forEach(x=>io.observe(x));prog()}
+let io;function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv:not(.in)').forEach((x,i)=>{x.style.transitionDelay=(i%5)*70+'ms';io.observe(x)});prog()}
 function prog(){document.querySelectorAll('.tl').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)))})}
 addEventListener('scroll',prog,{passive:true});
 /* ============ الصفحات العامة ============ */
-const shell=(b,adm)=>`<div class="top"><a class="brand" href="#/" onclick="scrollTo(0,0)"><img src="${LOGO}" alt="الرئيسية"><b>${esc(SITE.name)}</b></a>${adm?'':'<nav><a href="#/">الرئيسية</a><a href="#/levels">المستويات</a><a href="#/status">متابعة التسجيل</a></nav>'}</div>${FB?'':'<div class="demo">وضع تجريبي: البيانات محفوظة في متصفحك فقط حتى تضيف إعدادات Firebase</div>'}<main class="wrap ${adm?'wide':''}">${b}${adm?'':`<section class="contact rv"><h3>للمتابعة والاستفسار</h3><p>تابع صفحتنا على فيسبوك، أو تواصل معنا مباشرة على واتساب.</p><a class="btn g" href="${FB_PAGE}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a><a class="btn wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">واتساب ${WA_SHOW}</a></section>`}</main><footer>${esc(SITE.foot)}</footer>`;
+const ICF=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,ICW=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path transform="translate(7.2 7.2) scale(.4)" stroke-width="4.2" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+const soc=()=>`<a class="ic f" href="${esc(FB_PAGE)}" target="_blank" rel="noopener" aria-label="فيسبوك">${ICF}</a><a class="ic w" href="https://wa.me/${WA}" target="_blank" rel="noopener" aria-label="واتساب">${ICW}</a>`;
+const credit=()=>{const S=SITE,u=S.footLink,t=esc(S.footLinkText||''),a=x=>`<a href="${esc(u)}" target="_blank" rel="noopener">${x}</a>`;let f=esc(S.foot);if(u)f=t&&f.includes(t)?f.replace(t,a(t)):a(f);return f};
+const card=o=>{const n=`${img(o.logo)}${o.role?`<small>${esc(o.role)}</small>`:''}<b>${esc(o.name)}</b>${o.detail?`<small>${br(o.detail)}</small>`:''}`;return o.link?`<a class="lg" href="${esc(o.link)}" target="_blank" rel="noopener" title="صفحته على فيسبوك">${n}</a>`:`<div class="lg">${n}</div>`};
+const foot=()=>{const S=SITE;return`<footer class="ftr"><div class="fg"><div><img src="${LOGO}" alt="" style="width:64px;margin-bottom:10px"><h3>${esc(S.slogan)}</h3>${S.sloganSub?`<p class="sl">${esc(S.sloganSub)}</p>`:''}<p style="color:#cfc9b0;margin:8px 0 14px">للمتابعة والاستفسار تواصل معنا</p><a class="btn gold" href="https://wa.me/${WA}" target="_blank" rel="noopener">تواصل معنا على واتساب · ${esc(WA_SHOW)}</a><div class="soc">${soc()}</div></div>
+ <div>${S.showOrgs&&S.orgs?.length?`<h4>${esc(S.orgsTitle)}</h4><div class="chips">${S.orgs.map(card).join('')}</div>`:''}${S.showSp&&S.sponsors?.length?`<h4>${esc(S.spTitle)}</h4><div class="chips">${S.sponsors.map(card).join('')}</div>`:''}</div></div><div class="fbm">${credit()}</div></footer>`};
+const shell=(b,adm,xl)=>`<div class="top"><a class="brand" href="#/" onclick="scrollTo(0,0)"><img src="${LOGO}" alt="الرئيسية"><b>${esc(SITE.name)}</b></a>${adm?'':`<nav><a href="#/">الرئيسية</a><a href="#/levels">المستويات</a><a href="#/status">متابعة التسجيل</a></nav><a class="btn tcta" href="#/levels">${esc(SITE.btnGo)}</a>`}</div>${FB?'':'<div class="demo">وضع تجريبي: البيانات محفوظة في متصفحك فقط حتى تضيف إعدادات Firebase</div>'}<main class="wrap ${adm?'wide':xl?'xl':''}">${b}</main>${adm?`<footer class="fbm">${credit()}</footer>`:foot()}`;
 function panel(c,s){const o=s[c.id]?.open===true,btn=o?`<a class="btn" href="#/c/${c.id}">سجّل في ${c.name}</a>`:'';
- return`<div class="rv"><div class="ph"><h2>${c.name}</h2><span class="pill ${o?'o':'c'}">${o?'التسجيل مفتوح':'التسجيل مغلق'}</span></div><p class="spon">${c.spon}${c.sup?`<br><small style="color:var(--mute)">${esc(c.sup)}</small>`:''}</p></div>
+ return`<div class="rv"><div class="ph"><h2>${c.name}</h2><span class="pill ${o?'o':'c'}">${o?'التسجيل مفتوح':'التسجيل مغلق'}</span>${o?`<a class="btn sm" href="#" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth',block:'center'});return false">${esc(SITE.btnGo)} ↓</a>`:''}</div><p class="spon">${c.spon}${c.sup?`<br><small style="color:var(--mute)">${esc(c.sup)}</small>`:''}</p></div>
  <div class="card rv"><h3>الشروط والتنبيهات</h3><ul class="ck">${li(c.rules)}</ul></div>
  <h3 class="sec rv">مستويات المسابقة</h3><div class="tl">${c.levels.map((l,i)=>`<div class="lvl rv"><div class="nd">${i+1}</div><div class="card" style="margin:0"><h3>${l.name}</h3>${l.req?.length||l.info?.length?`<h4>الشروط والمتطلبات</h4><ul class="ck">${li(l.req)}</ul><h4>مواعيد وتفاصيل الاختبارات والتكريم</h4><ul class="ck">${li(l.info)}</ul>`:''}</div></div>`).join('')}</div>
  ${c.notice||c.prizes?.length?`<div class="card rv"><h3>الجوائز والتكريم</h3>${c.notice?`<div class="note">${esc(c.notice)}</div>`:''}${c.prizes?.length?`<ul class="ck">${li(c.prizes)}</ul>`:''}</div>`:''}
- <div class="cta rv">${btn||`<span class="pill c">التسجيل مغلق حاليًا</span>`}</div>`}
+ <div class="cta rv" id="cta">${btn||`<span class="pill c">التسجيل مغلق حاليًا</span>`}</div>`}
 const img=l=>l?`<img src="${l=='@'?LOGO:l}" alt="">`:'',br=s=>esc(s).replace(/\n/g,'<br>');
-const extras=()=>{const S=SITE,sec=(t,b)=>`<section class="rv"><h3 class="sec" style="text-align:center">${esc(t)}</h3>${b}</section>`;
- return(S.showOrgs&&S.orgs?.length?sec(S.orgsTitle,`<div class="logos">${S.orgs.map(o=>`<div class="lg">${img(o.logo)}<small>${esc(o.role)}</small><b>${esc(o.name)}</b></div>`).join('')}</div>`):'')
- +(S.showSp&&S.sponsors?.length?sec(S.spTitle,`<div class="logos">${S.sponsors.map(o=>`<div class="lg">${img(o.logo)}<b>${esc(o.name)}</b><small>${br(o.detail)}</small></div>`).join('')}</div>`):'')
- +(S.showDon&&S.don?.length?sec(S.donTitle,`${S.donIntro?`<p style="text-align:center;color:var(--mute)">${br(S.donIntro)}</p>`:''}<div class="logos">${S.don.map(o=>`<div class="lg dn"><h3>${esc(o.title)}</h3><small>${br(o.desc)}</small>${o.how?`<div class="note">${br(o.how)}</div>`:''}</div>`).join('')}</div>`):'')};
-async function home(tab){const s=await API.settings();
- app.innerHTML=shell(`<section class="hero"><div class="dome"><svg viewBox="0 0 300 380"><path class="d1" pathLength="1" d="M150 6C158 70 210 110 250 160C285 205 290 250 280 290C268 340 215 372 150 374C85 372 32 340 20 290C10 250 15 205 50 160C90 110 142 70 150 6Z"/><path class="d2" pathLength="1" transform="translate(150 190) scale(.92) translate(-150 -190)" d="M150 6C158 70 210 110 250 160C285 205 290 250 280 290C268 340 215 372 150 374C85 372 32 340 20 290C10 250 15 205 50 160C90 110 142 70 150 6Z"/></svg><img src="${LOGO}" alt="مسجد السلام"></div>${SITE.season?`<div class="season"><i></i>${esc(SITE.season)}</div>`:''}<h1>${esc(SITE.name)}</h1><p class="subt">${esc(SITE.tag)}</p><p class="intro">${esc(SITE.intro)}</p><div class="hb">${COMPS.some(c=>s[c.id]?.open===true)?`<a class="btn" href="#/levels">${esc(SITE.btnOpen)}</a>`:`<div class="lockb">🔒 ${esc(SITE.btnClosed)}</div>`}<a class="btn g" href="#/status">${esc(SITE.btnStatus)}</a></div></section>
- <div class="seg" id="tabs">${COMPS.map(c=>`<button data-t="${c.id}" class="${c.id==tab?'on':''}">${c.name}</button>`).join('')}</div><div id="pn"></div>${extras()}`);
+const extras=()=>{const S=SITE;return S.showDon&&S.don?.length?`<section class="rv"><h3 class="sec" style="text-align:center">${esc(S.donTitle)}</h3>${S.donIntro?`<p style="text-align:center;color:var(--mute)">${br(S.donIntro)}</p>`:''}<div class="logos">${S.don.map(o=>`<div class="lg dn"><h3>${esc(o.title)}</h3><small>${br(o.desc)}</small>${o.how?`<div class="note">${br(o.how)}</div>`:''}</div>`).join('')}</div></section>`:''};
+async function home(tab){const s=await API.settings(),open=COMPS.some(c=>s[c.id]?.open===true);
+ app.innerHTML=shell(`<section class="hero"><div class="tx">${SITE.season?`<div class="season"><i></i>${esc(SITE.season)}</div>`:''}<h1>${esc(SITE.name)}</h1><p class="subt">${esc(SITE.tag)}</p><p class="intro">${esc(SITE.intro)}</p><div class="hb">${open?`<a class="btn" href="#/levels">${esc(SITE.btnOpen)}</a>`:`<div class="lockb">🔒 ${esc(SITE.btnClosed)}</div>`}<a class="btn g" href="#/status">${esc(SITE.btnStatus)}</a>${soc()}</div></div>
+ <div class="dome"><svg viewBox="0 0 300 380"><path class="d1" pathLength="1" d="M150 6C158 70 210 110 250 160C285 205 290 250 280 290C268 340 215 372 150 374C85 372 32 340 20 290C10 250 15 205 50 160C90 110 142 70 150 6Z"/><path class="d2" pathLength="1" transform="translate(150 190) scale(.92) translate(-150 -190)" d="M150 6C158 70 210 110 250 160C285 205 290 250 280 290C268 340 215 372 150 374C85 372 32 340 20 290C10 250 15 205 50 160C90 110 142 70 150 6Z"/></svg><img src="${LOGO}" alt="مسجد السلام"></div></section>
+ <div class="nar"><div class="seg" id="tabs">${COMPS.map(c=>`<button data-t="${c.id}" class="${c.id==tab?'on':''}">${esc(c.name)}</button>`).join('')}</div><div id="pn"></div></div>${extras()}`,0,1);
  const show=t=>{app.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#pn').innerHTML=panel(comp(t),s);TAB=t;history.replaceState(null,'','#/'+t);reveal()};
  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>show(b.dataset.t));show(tab)}
 async function form(id){const c=comp(id),s=await API.settings();if(!c)return location.hash='#/';
@@ -232,7 +259,7 @@ async function printView(cid,nid){const c=comp(cid),r=c&&await API.status(cid,ni
  ${l.req?.length||l.info?.length?`<h4>تفاصيل المستوى: ${esc(l.name)}</h4>${l.req?.length?`<b>الشروط والمتطلبات</b>${li2(l.req)}`:''}${l.info?.length?`<b>مواعيد وتفاصيل الاختبارات والتكريم</b>${li2(l.info)}`:''}`:''}
  ${c.rules?.length?`<h4>تعليمات وتنبيهات</h4>${li2(c.rules)}`:''}
  <div class="ft"><div style="width:230px"><svg id="bc"></svg></div><div class="stp">ختم الإدارة</div><div class="bx"><div id="qr" style="height:92px"></div><small class="k">صفحتنا على فيسبوك</small></div></div>
- <p class="k" style="text-align:center;margin:10px 0 0">للاستفسار: واتساب ${esc(WA_SHOW)} – ${esc(SITE.foot)}</p></div>`);
+ <p class="k" style="text-align:center;margin:10px 0 0">للاستفسار: واتساب ${esc(WA_SHOW)} – ${esc(SITE.name)}</p></div>`);
  try{window.JsBarcode&&JsBarcode('#bc',nid,{format:'CODE128',width:2,height:50,fontSize:15,margin:0})}catch{}
  try{if(window.qrcode&&FB_PAGE){const q=qrcode(0,'M');q.addData(FB_PAGE);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}}catch{}}
 function status(){app.innerHTML=shell(`<h2 style="margin:28px 0 4px;font-size:32px">متابعة حالة التسجيل</h2><form id="s" class="card"><label>المسابقة</label><select name="c">${COMPS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><label>الرقم القومي</label><input name="n" inputmode="numeric" maxlength="14"><button class="btn" style="width:100%;margin-top:16px">استعلام</button><div id="sr"></div></form><a href="#/">رجوع</a>`);
@@ -282,10 +309,10 @@ const rd=()=>app.querySelectorAll('[data-p]').forEach(e=>{const t=e.dataset.t;sp
 const LG=T('logo','الشعار','g');
 function cfgView(){D=D||JSON.parse(JSON.stringify({site:SITE,sheikhs:SHEIKHS,comps:COMPS,fb:FB_PAGE,wa:WA_SHOW}));
  const i=COMPS.findIndex(x=>x.id==A.c),P=`comps.${i}`,cd=`<div class="card"><h3>${i<0?'':esc(D.comps[i].name)}</h3>`;let body;
- if(A.c=='site')body=`<div class="card"><h3>الصفحة الرئيسية</h3>${F('site',[T('name','اسم الموقع'),T('season','موسم المسابقة (يظهر بشكل مضيء)'),T('tag','النص الفرعي'),T('intro','المقدمة','a'),T('btnOpen','نص زر التسجيل (عند فتح التقديم)'),T('btnClosed','نص زر التسجيل (عند إغلاقه)'),T('btnStatus','نص زر متابعة الحالة'),T('foot','النص أسفل الصفحة')])}</div>
+ if(A.c=='site')body=`<div class="card"><h3>الصفحة الرئيسية</h3>${F('site',[T('name','اسم الموقع'),T('season','موسم المسابقة (يظهر بشكل مضيء)'),T('tag','النص الفرعي'),T('intro','المقدمة','a'),T('btnOpen','نص زر التسجيل (عند فتح التقديم)'),T('btnClosed','نص زر التسجيل (عند إغلاقه)'),T('btnStatus','نص زر متابعة الحالة'),T('btnGo','نص زر «سجّل الآن»'),T('slogan','شعار الفوتر'),T('sloganSub','سطر تحت الشعار (اختياري)'),T('foot','سطر التنفيذ أسفل الصفحة'),T('footLinkText','الكلمة التي تتحول لرابط في سطر التنفيذ (مثل: مُلهم)'),T('footLink','رابط فيسبوك لهذه الكلمة')])}</div>
  <div class="card"><h3>التواصل والمحفّظون</h3>${F('',[T('fb','رابط صفحة فيسبوك'),T('wa','رقم واتساب (مثل 01006689512)'),T('sheikhs','المحفّظون (اسم في كل سطر)','l')])}</div>
- <div class="card"><h3>المنظمون</h3>${F('site',[B('showOrgs','إظهار القسم'),T('orgsTitle','عنوان القسم')])}${LST('site.orgs',[T('role','الصفة (مثل: الجهة المنظمة)'),T('name','الاسم'),LG],{role:'',name:'',logo:''},{add:'إضافة منظِّم'})}</div>
- <div class="card"><h3>الرعاة</h3>${F('site',[B('showSp','إظهار القسم'),T('spTitle','عنوان القسم')])}${LST('site.sponsors',[T('name','اسم الراعي'),T('detail','التفاصيل','a'),LG],{name:'',detail:'',logo:''},{add:'إضافة راعٍ'})}</div>
+ <div class="card"><h3>المنظمون</h3>${F('site',[B('showOrgs','إظهار القسم'),T('orgsTitle','عنوان القسم')])}${LST('site.orgs',[T('role','الصفة (مثل: الجهة المنظمة)'),T('name','الاسم'),T('link','رابط صفحة فيسبوك (يفتح عند الضغط)'),LG],{role:'',name:'',link:'',logo:''},{add:'إضافة منظِّم'})}</div>
+ <div class="card"><h3>الرعاة</h3>${F('site',[B('showSp','إظهار القسم'),T('spTitle','عنوان القسم')])}${LST('site.sponsors',[T('name','اسم الراعي'),T('detail','التفاصيل','a'),T('link','رابط صفحة فيسبوك (يفتح عند الضغط)'),LG],{name:'',detail:'',link:'',logo:''},{add:'إضافة راعٍ'})}</div>
  <div class="card"><h3>المساهمة والتبرعات</h3>${F('site',[B('showDon','إظهار القسم'),T('donTitle','عنوان القسم'),T('donIntro','نص تعريفي','a')])}${LST('site.don',[T('title','عنوان التبرع (مثل: المسابقات)'),T('desc','الوصف','a'),T('how','طريقة التبرع (رقم حساب / محفظة / تواصل)','a')],{title:'',desc:'',how:''},{add:'إضافة بند تبرع'})}</div>`;
  else if(A.v=='info')body=`${cd}${F(P,[T('name','اسم المسابقة'),T('spon','سطر الرعاة (مثل: على روح ...)'),T('sup','سطر الإشراف والإدارة (تحت سطر الرعاة)'),T('rules','الشروط والتنبيهات (سطر لكل شرط)','l'),T('notice','الرسالة التحفيزية / التنبيه','a'),T('prizes','الجوائز (سطر لكل جائزة)','l'),T('examDate','موعد الاختبار العام (يُستخدم إن لم يُحدَّد للمستوى)'),T('examPlace','مكان الاختبار العام'),T('printSpon','سطر «تحت رعاية…» في الاستمارة المطبوعة (اختياري، اتركه فارغًا لإخفائه)'),T('thxT','عنوان رسالة ما بعد التسجيل'),T('thx','نص رسالة ما بعد التسجيل (يمكن استخدام {الاسم} و{المسابقة} و{المستوى})','a')])}</div>
  <div class="card"><h3>المستويات</h3>${LST(P+'.levels',[T('name','اسم المستوى'),T('exam','موعد الاختبار (يظهر في الاستمارة المطبوعة)'),T('place','مكان الاختبار'),T('req','الشروط والمتطلبات (سطر لكل شرط، أو اتركه فارغًا)','l'),T('info','المواعيد والتكريم (سطر لكل بند)','l')],{id:'n'+Date.now(),name:'مستوى جديد',req:[],info:[]},{add:'إضافة مستوى'})}</div>`;
@@ -311,6 +338,19 @@ function exp(fmt){const c=comp(A.c),only=$('#oa').checked;
 /* ============ التوجيه ============ */
 function route(){const[,p,id,id2]=(location.hash||'#/').split('/');scrollTo(0,0);
  if(p==ADMIN_ROUTE)admin();else if(p=='c')form(id);else if(p=='status')status();else if(p=='print')printView(id,id2);else if(p=='levels')home(TAB).then(()=>$('#tabs').scrollIntoView({behavior:'smooth'}));else home(comp(p)?p:'ihsan')}
+addEventListener('scroll',()=>document.querySelector('.top')?.classList.toggle('sc',scrollY>20),{passive:true});
+(()=>{const cv=document.createElement('canvas');cv.id='bgc';document.body.prepend(cv);const x=cv.getContext('2d'),R=devicePixelRatio>1?2:1,S=68,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,mx=-999,my=-999,rp=[],on=false;
+ const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;x.setTransform(R,0,0,R,0,0)};rs();addEventListener('resize',rs);
+ const mv=e=>{const p=e.touches?e.touches[0]:e;mx=p.clientX;my=p.clientY};addEventListener('pointermove',mv);addEventListener('touchmove',mv,{passive:true});
+ addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;rp.push({x:mx,y:my,t:performance.now()})});document.addEventListener('mouseleave',()=>{mx=my=-999});
+ const draw=ts=>{x.clearRect(0,0,W,H);const now=performance.now();rp=rp.filter(r=>now-r.t<1400);
+  for(let cx=S/2;cx<W+S;cx+=S)for(let cy=S/2;cy<H+S;cy+=S){const d=Math.hypot(mx-cx,my-cy),n=d<170?1-d/170:0;let w=0;
+   for(const r of rp){const dd=Math.abs(Math.hypot(r.x-cx,r.y-cy)-(now-r.t)*.45);if(dd<70)w=Math.max(w,(1-dd/70)*(1-(now-r.t)/1400))}
+   const e=Math.max(n,w),b=.5+.5*Math.sin(ts/1800+cx*.012+cy*.017),a=.07+.05*b+e*.45,s=11+e*10+b*2;
+   x.save();x.translate(cx,cy);x.rotate(e*.8);x.strokeStyle=e>.05?`rgba(156,123,52,${a})`:`rgba(75,86,48,${a})`;x.lineWidth=1+e;x.strokeRect(-s,-s,2*s,2*s);x.rotate(Math.PI/4);x.strokeRect(-s,-s,2*s,2*s);
+   if(e>.1){x.beginPath();x.arc(0,0,4+e*4,0,6.3);x.stroke()}x.restore()}};
+ const loop=ts=>{on=false;draw(ts);if(!rm&&!document.hidden){on=true;requestAnimationFrame(loop)}};loop(0);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!on&&!rm){on=true;requestAnimationFrame(loop)}})})();
 addEventListener('hashchange',route);API.cfg().then(applyCfg).catch(()=>{}).finally(route);
 </script>
 </body>
